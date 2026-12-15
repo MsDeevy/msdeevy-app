@@ -1,646 +1,232 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl" data-lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MsDeevy — AI-Powered Apps for a Better You</title>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MsDeevy — websites en apps op maat, zonder black box</title>
+<meta name="description" content="MsDeevy bouwt websites en apps op maat. Efficiënt, budgetvriendelijk en zonder black box: je weet wat er gebouwd is en kunt het zelf aanpassen.">
 <style>
-  :root {
-    --warm-cream: #FFF8F0;
-    --soft-peach: #FFE8D6;
-    --blush: #FFCDB2;
-    --coral: #FF8A65;
-    --deep-coral: #E8553A;
-    --plum: #4A2040;
-    --soft-plum: #6B3A5D;
-    --text-dark: #2D1B2E;
-    --text-mid: #5C3D5E;
-    --text-light: #8A6A8C;
-    --white: #FFFFFF;
-    --card-shadow: 0 8px 32px rgba(74, 32, 64, 0.08);
-    --card-hover-shadow: 0 16px 48px rgba(74, 32, 64, 0.15);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Quicksand', sans-serif;
-    background: var(--warm-cream);
-    color: var(--text-dark);
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ============ HERO ============ */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 2rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -30%;
-    right: -20%;
-    width: 700px;
-    height: 700px;
-    background: radial-gradient(circle, rgba(255,138,101,0.15) 0%, transparent 70%);
-    border-radius: 50%;
-    animation: float-blob 12s ease-in-out infinite;
-  }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    bottom: -20%;
-    left: -15%;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(107,58,93,0.08) 0%, transparent 70%);
-    border-radius: 50%;
-    animation: float-blob 15s ease-in-out infinite reverse;
-  }
-
-  @keyframes float-blob {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(30px, -20px) scale(1.05); }
-    66% { transform: translate(-20px, 15px) scale(0.95); }
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 700px;
-  }
-
-  .logo-mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-    animation: fade-up 0.8s ease-out both;
-  }
-
-  .logo-icon {
-    width: 56px;
-    height: 56px;
-    background: linear-gradient(135deg, var(--coral), var(--deep-coral));
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.6rem;
-    color: white;
-    box-shadow: 0 4px 16px rgba(232,85,58,0.3);
-    transform: rotate(-3deg);
-  }
-
-  .logo-text {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    color: var(--plum);
-    letter-spacing: -0.02em;
-  }
-
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.5rem, 6vw, 4.2rem);
-    line-height: 1.15;
-    color: var(--plum);
-    margin-bottom: 1.2rem;
-    animation: fade-up 0.8s 0.15s ease-out both;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--deep-coral);
-  }
-
-  .hero-sub {
-    font-size: 1.15rem;
-    color: var(--text-mid);
-    line-height: 1.7;
-    max-width: 520px;
-    margin: 0 auto 2rem;
-    font-weight: 500;
-    animation: fade-up 0.8s 0.3s ease-out both;
-  }
-
-  .ai-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    background: linear-gradient(135deg, var(--plum), var(--soft-plum));
-    color: white;
-    padding: 0.5rem 1.2rem;
-    border-radius: 100px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    animation: fade-up 0.8s 0.45s ease-out both;
-  }
-
-  .ai-badge .sparkle {
-    font-size: 1rem;
-    animation: sparkle-pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes sparkle-pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(1.2); }
-  }
-
-  .scroll-hint {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.3rem;
-    color: var(--text-light);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    animation: fade-up 0.8s 0.6s ease-out both;
-  }
-
-  .scroll-arrow {
-    width: 20px;
-    height: 20px;
-    border-right: 2px solid var(--text-light);
-    border-bottom: 2px solid var(--text-light);
-    transform: rotate(45deg);
-    animation: bounce-down 1.5s ease-in-out infinite;
-  }
-
-  @keyframes bounce-down {
-    0%, 100% { transform: rotate(45deg) translate(0,0); opacity: 0.5; }
-    50% { transform: rotate(45deg) translate(4px,4px); opacity: 1; }
-  }
-
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ============ APPS SECTION ============ */
-  .apps-section {
-    padding: 4rem 2rem 6rem;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .section-header {
-    text-align: center;
-    margin-bottom: 3.5rem;
-  }
-
-  .section-header h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    color: var(--plum);
-    margin-bottom: 0.6rem;
-  }
-
-  .section-header p {
-    color: var(--text-mid);
-    font-size: 1.05rem;
-    font-weight: 500;
-  }
-
-  .app-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-  }
-
-  .app-card {
-    background: var(--white);
-    border-radius: 24px;
-    padding: 2.2rem;
-    box-shadow: var(--card-shadow);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    position: relative;
-    overflow: hidden;
-    cursor: default;
-  }
-
-  .app-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--card-hover-shadow);
-  }
-
-  .app-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    border-radius: 24px 24px 0 0;
-  }
-
-  .app-card.daybreak::before {
-    background: linear-gradient(90deg, #FF9A56, #FFD166);
-  }
-
-  .app-card.sparkle::before {
-    background: linear-gradient(90deg, #A78BFA, #F0ABFC);
-  }
-
-  .app-card.healthhunter::before {
-    background: linear-gradient(90deg, #34D399, #6EE7B7);
-  }
-
-  .app-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
-    margin-bottom: 1.2rem;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  }
-
-  .daybreak .app-icon {
-    background: linear-gradient(135deg, #FF9A56, #FFD166);
-  }
-
-  .sparkle .app-icon {
-    background: linear-gradient(135deg, #A78BFA, #F0ABFC);
-  }
-
-  .healthhunter .app-icon {
-    background: linear-gradient(135deg, #34D399, #6EE7B7);
-  }
-
-  .app-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    color: var(--plum);
-    margin-bottom: 0.3rem;
-  }
-
-  .app-tagline {
-    font-size: 0.85rem;
-    color: var(--coral);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 0.8rem;
-  }
-
-  .app-desc {
-    color: var(--text-mid);
-    font-size: 0.95rem;
-    line-height: 1.65;
-    margin-bottom: 1.4rem;
-    font-weight: 500;
-  }
-
-  .app-features {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .feature-tag {
-    background: var(--warm-cream);
-    color: var(--text-mid);
-    padding: 0.3rem 0.7rem;
-    border-radius: 100px;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  .feature-tag.ai-tag {
-    background: linear-gradient(135deg, var(--plum), var(--soft-plum));
-    color: white;
-  }
-
-  .app-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 0.5rem 1rem;
-    border-radius: 100px;
-  }
-
-  .status-live {
-    background: #ECFDF5;
-    color: #059669;
-  }
-
-  .status-live .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #059669;
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-
-  .status-coming {
-    background: var(--soft-peach);
-    color: var(--deep-coral);
-  }
-
-  .card-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .waitlist-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 1.3rem;
-    border-radius: 100px;
-    font-family: 'Quicksand', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .daybreak .waitlist-btn {
-    background: linear-gradient(135deg, #FF9A56, #FFD166);
-    color: #7C3A10;
-  }
-
-  .sparkle .waitlist-btn {
-    background: linear-gradient(135deg, #A78BFA, #F0ABFC);
-    color: #4C1D95;
-  }
-
-  .healthhunter .waitlist-btn {
-    background: linear-gradient(135deg, #34D399, #6EE7B7);
-    color: #064E3B;
-  }
-
-  .waitlist-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-  }
-
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-
-  /* ============ ABOUT SECTION ============ */
-  .about-section {
-    background: linear-gradient(180deg, transparent, rgba(74,32,64,0.03));
-    padding: 4rem 2rem 5rem;
-  }
-
-  .about-inner {
-    max-width: 680px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .about-inner h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    color: var(--plum);
-    margin-bottom: 1rem;
-  }
-
-  .about-inner p {
-    color: var(--text-mid);
-    font-size: 1rem;
-    line-height: 1.75;
-    font-weight: 500;
-    margin-bottom: 1rem;
-  }
-
-  .about-inner p:last-of-type {
-    margin-bottom: 2rem;
-  }
-
-  .connect-links {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .connect-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 1.4rem;
-    border-radius: 100px;
-    font-weight: 700;
-    font-size: 0.85rem;
-    text-decoration: none;
-    transition: all 0.3s ease;
-  }
-
-  .connect-link.primary {
-    background: linear-gradient(135deg, var(--coral), var(--deep-coral));
-    color: white;
-    box-shadow: 0 4px 16px rgba(232,85,58,0.25);
-  }
-
-  .connect-link.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 24px rgba(232,85,58,0.35);
-  }
-
-  .connect-link.secondary {
-    background: var(--white);
-    color: var(--plum);
-    border: 2px solid var(--blush);
-  }
-
-  .connect-link.secondary:hover {
-    border-color: var(--coral);
-    transform: translateY(-2px);
-  }
-
-  /* ============ FOOTER ============ */
-  footer {
-    text-align: center;
-    padding: 2rem;
-    color: var(--text-light);
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-
-  footer .heart {
-    color: var(--deep-coral);
-    display: inline-block;
-    animation: heartbeat 1.5s ease-in-out infinite;
-  }
-
-  @keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    15% { transform: scale(1.15); }
-    30% { transform: scale(1); }
-    45% { transform: scale(1.1); }
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 640px) {
-    .app-cards {
-      grid-template-columns: 1fr;
-    }
-    .hero {
-      padding: 2rem 1.5rem;
-    }
-    .apps-section {
-      padding: 3rem 1.5rem 4rem;
-    }
-  }
+:root{--bg:#FBF8F4;--card:#fff;--ink:#1F1A24;--mid:#544A58;--plum:#3D1F3A;--accent:#B93A22;--line:#E6DED6;--soft:#F3EAE1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:76px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+html[data-lang="nl"] .en,html[data-lang="en"] .nl{display:none!important}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--plum);color:#fff;padding:.6rem 1rem;z-index:10}
+.skip:focus{left:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header.top{position:sticky;top:0;background:rgba(251,248,244,.96);border-bottom:1px solid var(--line);z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.3rem;color:var(--plum);text-decoration:none}
+.brand span{color:var(--accent)}
+nav{display:flex;align-items:center;gap:1.25rem}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{font:inherit;font-size:.85rem;font-weight:700;background:transparent;color:var(--mid);border:0;padding:.35rem .8rem;min-height:44px;min-width:44px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--plum);color:#fff}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--plum);line-height:1.2}
+.hero{padding-top:4.5rem;padding-bottom:3.5rem}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+h1{font-size:clamp(2.1rem,5.5vw,3.6rem);max-width:17ch;margin-bottom:1.25rem}
+.lead{font-size:1.15rem;color:var(--mid);max-width:58ch;margin-bottom:2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--plum)}
+.btn.primary{background:var(--plum);color:#fff}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost{color:var(--plum)}
+.btn.ghost:hover{background:var(--soft)}
+section{padding:3.5rem 0}
+section.alt{background:var(--soft)}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:.6rem}
+.intro{color:var(--mid);max-width:62ch;margin-bottom:2rem}
+.grid{display:grid;gap:1.25rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card.own{background:var(--plum);border-color:var(--plum)}
+.card.own h3{color:#fff}
+.card.own p{color:#EADFE8}
+.card.own a{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+.card h3{font-size:1.25rem;margin-bottom:.5rem}
+.card p{color:var(--mid);font-size:.98rem}
+.card ul{margin:.8rem 0 0 1.1rem;color:var(--mid);font-size:.98rem}
+.card li{margin-bottom:.3rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--plum);background:var(--soft);border-radius:6px;padding:.2rem .55rem;margin-bottom:.8rem}
+section.alt .tag{background:var(--bg)}
+.more{display:inline-block;margin-top:1rem;font-weight:700}
+.num{font-family:Georgia,serif;font-size:1.6rem;color:var(--accent);font-weight:700;display:block;margin-bottom:.3rem}
+.about{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.about p{color:var(--mid);margin-bottom:1rem;max-width:58ch}
+.cta{background:var(--plum);color:#fff;border-radius:18px;padding:2.5rem 1.75rem;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#EADFE8;max-width:52ch;margin:0 auto 1.5rem}
+.cta .btn{background:#fff;color:var(--plum);border-color:#fff}
+.cta .btn:hover{background:var(--soft)}
+footer{padding:2rem 0 3rem;color:var(--mid);font-size:.9rem;text-align:center}
+@media(max-width:640px){nav a.hide{display:none}.hero{padding-top:3rem;padding-bottom:2.5rem}section{padding:2.75rem 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip nl" href="#main">Ga naar de inhoud</a><a class="skip en" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#top">Ms<span>Deevy</span></a>
+<nav aria-label="Menu">
+<a class="hide nl" href="#werk">Werk</a><a class="hide en" href="#werk">Work</a>
+<a class="hide nl" href="#aanpak">Aanpak</a><a class="hide en" href="#aanpak">Approach</a>
+<a class="hide" href="#contact">Contact</a>
+<div class="lang" role="group" aria-label="Taal / Language">
+<button type="button" data-set="nl" aria-pressed="true" lang="nl" aria-label="Nederlands">NL</button>
+<button type="button" data-set="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+</div>
+</nav>
+</div></header>
+<main id="main">
+<div id="top" class="wrap hero">
+<p class="eyebrow nl">Websites en apps op maat</p><p class="eyebrow en">Custom websites and apps</p>
+<h1 class="nl">Een website of app die je zelf begrijpt.</h1><h1 class="en">A website or app you actually understand.</h1>
+<p class="lead nl">Wij bouwen en passen aan op een efficiënte, tijds- en budgetvriendelijke manier. Geen black box: je weet wat er gebouwd is, waarom, en hoe je het zelf bijhoudt.</p>
+<p class="lead en">We build and customise in an efficient, time-friendly and budget-friendly way. No black box: you know what was built, why, and how to maintain it yourself.</p>
+<div class="btns">
+<a class="btn primary nl" href="#werk">Bekijk het werk</a><a class="btn primary en" href="#werk">See the work</a>
+<a class="btn ghost nl" href="#contact">Neem contact op</a><a class="btn ghost en" href="#contact">Get in touch</a>
+</div>
+</div>
+<section class="alt"><div class="wrap">
+<h2 class="nl">Wat we doen</h2><h2 class="en">What we do</h2>
+<p class="intro nl">Twee dingen, met dezelfde werkwijze.</p><p class="intro en">Two things, one way of working.</p>
+<div class="grid g2">
+<div class="card">
+<h3>Websites</h3>
+<p class="nl">Een heldere site die je bezoekers snel naar het juiste antwoord brengt, en die jij daarna zelf kunt aanpassen.</p>
+<p class="en">A clear site that gets your visitors to the right answer quickly, and that you can update yourself afterwards.</p>
+<ul class="nl"><li>Nieuwe site of een bestaande site herwerken</li><li>Goed leesbaar op gsm en computer</li><li>Meertalig waar nodig</li></ul>
+<ul class="en"><li>A new site or a rework of an existing one</li><li>Easy to read on mobile and desktop</li><li>Multilingual where needed</li></ul>
+</div>
+<div class="card">
+<h3>Apps</h3>
+<p class="nl">Kleine, gerichte apps die één probleem goed oplossen, met AI waar het echt iets toevoegt.</p>
+<p class="en">Small, focused apps that solve one problem well, with AI where it genuinely adds something.</p>
+<ul class="nl"><li>Web-apps die op gsm en computer werken</li><li>Bijhouden, opvolgen en motiveren</li><li>AI als hulpmiddel, niet als gimmick</li></ul>
+<ul class="en"><li>Web apps that work on mobile and desktop</li><li>Tracking, follow-up and motivation</li><li>AI as a tool, not a gimmick</li></ul>
+</div>
+</div>
+</div></section>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <div class="logo-mark">
-      <div class="logo-icon">✦</div>
-      <span class="logo-text">MsDeevy</span>
-    </div>
-    <h1>Small apps,<br><em>big shifts.</em></h1>
-    <p class="hero-sub">
-      AI-powered micro-apps that help you build better habits —
-      one gentle nudge at a time.
-    </p>
-    <div class="ai-badge">
-      <span class="sparkle">✨</span>
-      AI-Integrated
-    </div>
-  </div>
-  <div class="scroll-hint">
-    Meet the apps
-    <div class="scroll-arrow"></div>
-  </div>
-</section>
+<section id="werk"><div class="wrap">
+<h2 class="nl">Werk dat je kunt bekijken</h2><h2 class="en">Work you can look at</h2>
+<p class="intro nl">Geen beloftes op papier: dit staat online.</p>
+<p class="intro en">No promises on paper: these are online.</p>
+<div class="grid g3">
+<div class="card">
+<span class="tag">Website</span>
+<h3>Pawsitive Steps</h3>
+<p class="nl">Website van een praktijk voor hondentraining en gedragsbegeleiding, in het Nederlands en het Engels.</p>
+<p class="en">Website for a dog training and behaviour coaching practice, in Dutch and English.</p>
+<a class="more nl" href="https://pawsitivesteps.nl" rel="noopener">Bekijk de website<span aria-hidden="true"> →</span></a>
+<a class="more en" href="https://pawsitivesteps.nl" rel="noopener">Visit the website<span aria-hidden="true"> →</span></a>
+</div>
+<div class="card">
+<span class="tag">App</span>
+<h3>PawTrack</h3>
+<p class="nl">Tricktraining en dogdance: elke truc stap voor stap opbouwen, trainingen bijhouden en freestyle-routines samenstellen.</p>
+<p class="en">Trick training and dog dance: build each trick step by step, log your sessions and put together freestyle routines.</p>
+<a class="more nl" href="https://pawtracker-ruddy.vercel.app" rel="noopener">Bekijk PawTrack<span aria-hidden="true"> →</span></a>
+<a class="more en" href="https://pawtracker-ruddy.vercel.app" rel="noopener">Visit PawTrack<span aria-hidden="true"> →</span></a>
+</div>
+<div class="card">
+<span class="tag">App</span>
+<h3>DayBreak</h3>
+<p class="nl">Een warme metgezel voor wie stopt met drinken: je dagen bijhouden, je vooruitgang zien en mijlpalen vieren.</p>
+<p class="en">A warm companion for people who stop drinking: track your days, see your progress and celebrate milestones.</p>
+<a class="more nl" href="https://day-break-iota.vercel.app" rel="noopener">Bekijk DayBreak<span aria-hidden="true"> →</span></a>
+<a class="more en" href="https://day-break-iota.vercel.app" rel="noopener">Visit DayBreak<span aria-hidden="true"> →</span></a>
+</div>
+<div class="card">
+<span class="tag">App</span>
+<h3>Sparkle</h3>
+<p class="nl">Kamer opruimen als spel voor tieners: foto nemen, AI geeft een score, punten verdienen en beloningen vrijspelen.</p>
+<p class="en">Room cleaning as a game for teenagers: take a photo, AI scores it, earn points and unlock rewards.</p>
+<a class="more nl" href="https://sparkle-red-ten.vercel.app" rel="noopener">Bekijk Sparkle<span aria-hidden="true"> →</span></a>
+<a class="more en" href="https://sparkle-red-ten.vercel.app" rel="noopener">Visit Sparkle<span aria-hidden="true"> →</span></a>
+</div>
+<div class="card">
+<span class="tag">App</span>
+<h3>HealthHunter</h3>
+<p class="nl">Een persoonlijke gezondheidscoach met AI die het bijhouden van wat je eet eenvoudiger maakt.</p>
+<p class="en">A personal health coach with AI that makes tracking what you eat easier.</p>
+<a class="more nl" href="https://health-hunter.msdeevy.app" rel="noopener">Bekijk HealthHunter (login)<span aria-hidden="true"> →</span></a>
+<a class="more en" href="https://health-hunter.msdeevy.app" rel="noopener">Visit HealthHunter (login)<span aria-hidden="true"> →</span></a>
+</div>
+<div class="card own">
+<h3 class="nl">Jouw project?</h3><h3 class="en">Your project?</h3>
+<p class="nl">Een nieuwe site, een bestaande site die beter kan, of een idee voor een app: vertel het ons.</p>
+<p class="en">A new site, an existing site that could be better, or an idea for an app: tell us about it.</p>
+<a class="more nl" href="#contact">Neem contact op<span aria-hidden="true"> →</span></a>
+<a class="more en" href="#contact">Get in touch<span aria-hidden="true"> →</span></a>
+</div>
+</div>
+</div></section>
 
-<!-- APPS -->
-<section class="apps-section">
-  <div class="section-header">
-    <h2>The Collection</h2>
-    <p>Three apps. Three habits. One philosophy: progress over perfection.</p>
-  </div>
+<section id="aanpak" class="alt"><div class="wrap">
+<h2 class="nl">Zo werken we</h2><h2 class="en">How we work</h2>
+<p class="intro nl">Het doel is dat jij het daarna zelf kunt. Niet dat je ons nodig blijft hebben.</p>
+<p class="intro en">The goal is that you can run it yourself afterwards. Not that you keep needing us.</p>
+<div class="grid g4">
+<div class="card"><span class="num" aria-hidden="true">1</span>
+<h3 class="nl">Geen black box</h3><h3 class="en">No black box</h3>
+<p class="nl">Je ziet wat er gebouwd wordt en waarom. Niets blijft verborgen.</p>
+<p class="en">You see what is being built and why. Nothing stays hidden.</p></div>
+<div class="card"><span class="num" aria-hidden="true">2</span>
+<h3 class="nl">Kennisoverdracht</h3><h3 class="en">Knowledge transfer</h3>
+<p class="nl">We leggen uit hoe het in elkaar zit, zodat de kennis bij jou en je team blijft.</p>
+<p class="en">We explain how it fits together, so the knowledge stays with you and your team.</p></div>
+<div class="card"><span class="num" aria-hidden="true">3</span>
+<h3 class="nl">Zelf instellen</h3><h3 class="en">Set it up yourself</h3>
+<p class="nl">Instellen en aanpassen moet makkelijk zijn, voor jou als klant en voor je gebruikers.</p>
+<p class="en">Setting things up and changing them should be easy, for you as a client and for your users.</p></div>
+<div class="card"><span class="num" aria-hidden="true">4</span>
+<h3 class="nl">Zuinig met tijd en budget</h3><h3 class="en">Careful with time and budget</h3>
+<p class="nl">We passen aan en maken op maat op een efficiënte manier, zonder omwegen.</p>
+<p class="en">We adapt and customise efficiently, without detours.</p></div>
+</div>
+</div></section>
 
-  <div class="app-cards">
-
-    <!-- DAYBREAK -->
-    <div class="app-card daybreak">
-      <div class="app-icon">🌅</div>
-      <h3>Daybreak</h3>
-      <div class="app-tagline">Your sobriety companion</div>
-      <p class="app-desc">
-        A warm, judgement-free AI coach that walks beside you on your sobriety journey. Track your days, reflect on triggers, and celebrate every single sunrise.
-      </p>
-      <div class="app-features">
-        <span class="feature-tag ai-tag">✨ AI Coach</span>
-        <span class="feature-tag">Daily Check-ins</span>
-        <span class="feature-tag">Mood Tracking</span>
-        <span class="feature-tag">Milestones</span>
-      </div>
-      <div class="card-actions">
-        <div class="app-status status-live">
-          <span class="dot"></span> Prototype Live
-        </div>
-        <a href="mailto:info@msdeevy.app?subject=Waitlist%20Daybreak&body=Hi!%20I'd%20love%20to%20try%20Daybreak%20when%20it's%20ready.%20Put%20me%20on%20the%20list!" class="waitlist-btn">🔔 Join Waitlist</a>
-      </div>
-    </div>
-    <div class="app-card sparkle">
-      <div class="app-icon">✨</div>
-      <h3>Sparkle</h3>
-      <div class="app-tagline">Room cleaning, gamified</div>
-      <p class="app-desc">
-        Snap a photo, get an AI-powered room score, and unlock rewards as your space transforms. Designed for teens — loved by anyone who needs a little push.
-      </p>
-      <div class="app-features">
-        <span class="feature-tag ai-tag">✨ AI Vision</span>
-        <span class="feature-tag">Photo Scoring</span>
-        <span class="feature-tag">XP & Rewards</span>
-        <span class="feature-tag">Challenges</span>
-      </div>
-      <div class="card-actions">
-        <div class="app-status status-live">
-          <span class="dot"></span> Prototype Live
-        </div>
-        <a href="mailto:info@msdeevy.app?subject=Waitlist%20Sparkle&body=Hi!%20I'd%20love%20to%20try%20Sparkle%20when%20it's%20ready.%20Put%20me%20on%20the%20list!" class="waitlist-btn">🔔 Join Waitlist</a>
-      </div>
-    </div>
-    <div class="app-card healthhunter">
-      <div class="app-icon">🎯</div>
-      <h3>HealthHunter</h3>
-      <div class="app-tagline">Gamified food diary</div>
-      <p class="app-desc">
-        Photograph your meals and let AI do the tracking. Earn XP, collect badges, build streaks — and actually enjoy logging what you eat for once.
-      </p>
-      <div class="app-features">
-        <span class="feature-tag ai-tag">✨ AI Food Recognition</span>
-        <span class="feature-tag">XP & Badges</span>
-        <span class="feature-tag">Streaks</span>
-        <span class="feature-tag">Weekly Overview</span>
-      </div>
-      <div class="card-actions">
-        <div class="app-status status-live">
-          <span class="dot"></span> Prototype Live
-        </div>
-        <a href="mailto:info@msdeevy.app?subject=Waitlist%20HealthHunter&body=Hi!%20I'd%20love%20to%20try%20HealthHunter%20when%20it's%20ready.%20Put%20me%20on%20the%20list!" class="waitlist-btn">🔔 Join Waitlist</a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about-section">
-  <div class="about-inner">
-    <h2>Built by MsDeevy</h2>
-    <p>
-      I'm V — a consultant by day, builder by nature. I make small, 
-      AI-powered tools that solve real problems I care about. No venture capital. 
-      No growth hacks. Just apps that help people feel a little better, 
-      one day at a time.
-    </p>
-    <p>
-      Each app in this collection uses AI not as a gimmick, but as a 
-      genuine companion — coaching, recognizing, encouraging. Because 
-      technology should feel warm.
-    </p>
-    <div class="connect-links">
-      <a href="mailto:info@msdeevy.app" class="connect-link primary">✉ Say Hello</a>
-      <a href="https://pawsitivesteps.nl" class="connect-link secondary">🐾 Pawsitive Steps</a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>© 2026 MsDeevy · Made with <span class="heart">♥</span> and a lot of coffee</p>
-</footer>
-
+<section><div class="wrap about">
+<div>
+<h2 class="nl">Wie is MsDeevy?</h2><h2 class="en">Who is MsDeevy?</h2>
+<p class="nl">Achter MsDeevy zit Vanessa: consultant overdag, bouwer van nature. Ze maakt kleine tools die echte problemen oplossen.</p>
+<p class="en">Behind MsDeevy is Vanessa: a consultant by day, a builder by nature. She makes small tools that solve real problems.</p>
+<p class="nl">Technologie mag warm aanvoelen en moet vooral begrijpelijk blijven.</p>
+<p class="en">Technology can feel warm, and above all it should stay understandable.</p>
+</div>
+<div id="contact" class="cta">
+<h2 class="nl">Zullen we kennismaken?</h2><h2 class="en">Shall we talk?</h2>
+<p class="nl">Vertel kort wat je nodig hebt, dan bekijken we samen wat kan.</p>
+<p class="en">Tell us briefly what you need, and we will look at what is possible together.</p>
+<a class="btn" href="mailto:info@msdeevy.app">info@msdeevy.app</a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 MsDeevy</div></footer>
+<script>
+(function(){
+var root=document.documentElement,btns=document.querySelectorAll('.lang button');
+var titles={nl:'MsDeevy — websites en apps op maat, zonder black box',en:'MsDeevy — custom websites and apps, no black box'};
+var descs={nl:'MsDeevy bouwt websites en apps op maat. Efficiënt, budgetvriendelijk en zonder black box: je weet wat er gebouwd is en kunt het zelf aanpassen.',en:'MsDeevy builds custom websites and apps. Efficient, budget-friendly and no black box: you know what was built and can change it yourself.'};
+var md=document.querySelector('meta[name="description"]');
+function set(l,save){root.setAttribute('data-lang',l);root.lang=l;document.title=titles[l];if(md){md.setAttribute('content',descs[l])}
+btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set')===l?'true':'false')});
+if(save){try{localStorage.setItem('msdeevy-lang',l)}catch(e){}}}
+var s=null;try{s=localStorage.getItem('msdeevy-lang')}catch(e){}
+if(!s){s=(navigator.language||'nl').toLowerCase().indexOf('nl')===0?'nl':'en'}
+set(s==='en'?'en':'nl',false);
+btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-set'),true)})});
+})();
+</script>
 </body>
 </html>
